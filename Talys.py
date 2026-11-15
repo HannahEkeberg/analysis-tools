@@ -112,7 +112,9 @@ class Talys:
         return productZ + productA
 
     def talysFileEnding(self, isomerLevel=None):
-        return '.tot' if isomerLevel==None else '.L'+ isomerLevel
+        # .L06.181
+        return '.tot' if isomerLevel==None else '.L'+ isomerLevel + '.181' # for isomers in Talys...
+        # return '.tot' if isomerLevel==None else '.L'+ isomerLevel
 
 
 # talysFilePath = os.getcwd() + '/../talys_v2.04/'

@@ -25,7 +25,14 @@ class Exfor:
         for i in range(len(E)):
             for j in range(len(unique_authors)):
                 if authors[i] == unique_authors[j]:
-                    plt.errorbar(E[i], CS[i], marker='.', color=colors[j], markersize=1, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.25, capthick=0.25, capsize=3.0, label=unique_authors[j])
+                    # print(authors[i])
+                    if authors[i] == '2018,M.Shahid':
+                        # plt.errorbar(E[i], CS[i], marker='P', color='#f6b26b', markersize=3, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.25, capthick=0.25, capsize=3.0, label=unique_authors[j])
+                        plt.errorbar(E[i], CS[i], marker='P', color=colors[1], markersize=3, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.25, capthick=0.25, capsize=3.0, label=unique_authors[j])
+                    elif authors[i] == '2011,Yu.E.Titarenko':
+                        plt.errorbar(E[i], CS[i], marker='^', color='#f97f00', markersize=3, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.25, capthick=0.25, capsize=3.0, label=unique_authors[j])
+                    else:
+                        plt.errorbar(E[i], CS[i], marker='.', color=colors[j], markersize=1, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.25, capthick=0.25, capsize=3.0, label=unique_authors[j])
                     # plt.errorbar(E[i], CS[i], marker=symbols[j], color=colors[j], markersize=3, linewidth=0.0001, xerr=dE[i], yerr=dCS[i], elinewidth=0.75, capthick=0.5, capsize=3.0, label=unique_authors[j])
                     if setLegend:
                         handles, labels = plt.gca().get_legend_handles_labels()

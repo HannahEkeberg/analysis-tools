@@ -73,7 +73,7 @@ class Activity:
         self.savecsv(df, element, isotope, run)
         self.savecsv_activity(df_activities, element, isotope, run)
 
-    def two_step_decay(self, element, isotope, isotope_parent, compartment, plot_curve, min_half_lives=None, max_half_lives=None, max_activity_uncertainty=None, independent_parent=None,):
+    def two_step_decay(self, element, isotope, isotope_parent, run, min_half_lives=None, max_half_lives=None, max_activity_uncertainty=None, independent_parent=None,):
         # one-step to a feeding curve, want total cumulative, so remove gammas before with halflife_p *10
         i = ci.Isotope(isotope); ip = ci.Isotope(isotope_parent)
         decay_constant = i.decay_const(); decay_constant_parent = ip.decay_const()
@@ -83,6 +83,7 @@ class Activity:
         eob_activity_parent_list = []
         eob_activity_parent = self.activity_file_parent(element, isotope_parent)
         print(eob_activity_parent)
+        peak_data = self.retrieve_peak_data(run, element, isotope)
         if os.path.exists(eob_activity_parent):
             df = pd.read_csv(eob_activity_parent, comment="#")
             eob_activity_parent = df['fit']; unc_eob_activity_parent = df['cov']

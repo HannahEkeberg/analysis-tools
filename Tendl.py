@@ -34,7 +34,8 @@ class Tendl:
     def __init__(self, target, beamParticle):
         self.target = target # target = {"Ir191": 0.373, "Ir193": 0.627}, {"Ta181": 0.9998799, "Ta180m": 0.0001201}
         self.beamParticle = beamParticle
-        self.color = '#a6376e'
+        # self.color = '#a6376e'
+        self.color = '#b31266'
         # self.color = '#b61163'
         self.linestyle = '--'
         self.label='TENDL-2025'
