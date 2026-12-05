@@ -1,2 +1,0 @@
-import curie as ci
-
